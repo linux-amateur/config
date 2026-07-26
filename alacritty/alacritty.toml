@@ -1,0 +1,45 @@
+[window]
+opacity = 0.8
+
+[font]
+size = 14
+
+[font.normal]
+family="Hack"
+style="Bold"
+
+[font.bold]
+family="Hack"
+style="Bold"
+
+[font.italic]
+family="Hack"
+style="Bold"
+
+[font.bold_italic]
+family="Hack"
+style="Bold"
+
+[colors.primary]
+background = '#000000'
+foreground = '#ffffff'
+
+[colors.normal]
+black   = '#000000'
+red     = '#ff6666'
+green   = '#66ff66'
+yellow  = '#ffff66'
+blue    = '#44aaff'
+magenta = '#9d92ff'
+cyan    = '#66ffff'
+white   = '#ffffff'
+
+[colors.bright]
+black   = '#000000'
+red     = '#ff6666'
+green   = '#66ff66'
+yellow  = '#ffff66'
+blue    = '#44aaff'
+magenta = '#9d92ff'
+cyan    = '#66ffff'
+white   = '#ffffff'

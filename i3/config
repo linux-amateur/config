@@ -1,0 +1,18 @@
+# Recommended packages : alacritty, dmenu, firefox
+
+# Mod4 is the 'Windows' key
+floating_modifier Mod4
+# Disable all window borders
+default_border none
+
+# Application keybinds
+bindsym Mod4+Return exec alacritty
+bindsym Mod4+d exec --no-startup-id dmenu_run
+bindsym Mod4+w exec firefox
+
+# Other keybinds
+bindsym Mod4+Shift+Return exec i3 exit
+bindsym Mod4+Shift+f fullscreen toggle
+bindsym Mod4+Shift+q kill
+bindsym Mod4+Shift+r reload
+bindsym Mod4+Shift+v floating toggle

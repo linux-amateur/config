@@ -1,0 +1,41 @@
+* {
+	accent: #9999ff;
+	none  : #00000000;
+	text  : #000000;
+}
+
+configuration {
+	display-drun: "";
+}
+
+element.alternate.normal, element.normal.normal {
+	background-color: @accent;
+	text-color: @text;
+}
+
+element.selected.normal, entry, num-filtered-rows, num-rows {
+	text-color: @accent;
+}
+
+element.selected.normal {
+	background-color: @none;
+}
+
+entry {
+	blink: false;
+	placeholder: "";
+}
+
+scrollbar {
+	handle-color: @accent;
+	handle-rounded-corners: true;
+}
+
+window {
+	background-color: #111111bb;
+	border-color: @none;
+	border-radius: 10px;
+	font: "Adwaita Sans Bold 14";
+	height: 419;
+	width: 584;
+}

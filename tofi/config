@@ -1,0 +1,10 @@
+history=false
+font-size=16
+outline-width=0
+border-width=0
+prompt-text=""
+placeholder-text="Search for an application"
+selection-color=#00bbff
+width=480
+height=322
+corner-radius=10

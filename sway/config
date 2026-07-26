@@ -1,0 +1,30 @@
+exec dbus-update-activation-environment DISPLAY WAYLAND_DISPLAY
+exec swaybg --image ~/Pictures/Wallpapers/.apply
+exec waybar
+
+default_border none
+default_floating_border none
+
+input * {
+	repeat_delay 200
+	repeat_rate 30
+	xkb_layout "fr"
+}
+
+output DP-1 mode 2560x1440@180Hz position 0 0 scale 1
+output HDMI-A-1 mode 1920x1080@75Hz position 2560 180 scale 1
+
+floating_modifier Mod4
+
+bindsym Mod4+a exec foot
+bindsym Mod4+d exec rofi -show drun
+bindsym Mod4+e exec thunar
+bindsym Mod4+q kill
+bindsym Mod4+v floating toggle
+
+bindsym Mod4+Shift+b exec pkill waybar || waybar
+bindsym Mod4+Shift+e exec pkill sway
+bindsym Mod4+Shift+f fullscreen toggle
+bindsym Mod4+Shift+r reload
+
+bindsym Print exec grim -g "$(slurp)" -l 1
