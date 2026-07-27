@@ -1,57 +1,59 @@
 import QtQuick
 import Quickshell
 
-Variants {
-    model: Quickshell.screens
+ShellRoot {
+    Variants {
+	model: Quickshell.screens
 
-    delegate: Component {
-	PanelWindow {
-	    required property var modelData
-	    screen: modelData
+	delegate: Component {
+	    PanelWindow {
+		required property ShellScreen modelData
+		screen: modelData
 
-	    anchors {
-		left: true
-		right: true
-		top: true
-	    }
-
-	    color: "transparent"
-	    implicitHeight: 25
-
-	    margins {
-		left: 10
-		right: 10
-		top: 10
-	    }
-
-	    Rectangle {
 		anchors {
-		    fill: parent
+		    left: true
+		    right: true
+		    top: true
 		}
 
-		color: "#A0222436"
-		radius: 15
+		color: "transparent"
+		implicitHeight: 25
 
-		Text {
-		    SystemClock {
-			id: clock
-		    }
+		margins {
+		    left: 10
+		    right: 10
+		    top: 10
+		}
 
+		Rectangle {
 		    anchors {
-			right: parent.right
-			rightMargin: 15
-			verticalCenter: parent.verticalCenter
+			fill: parent
 		    }
 
-		    color: "#FFFFFF"
+		    color: "#A0222436"
+		    radius: 15
 
-		    font {
-			bold: true
-			family: "JetBrainsMono Nerd Font"
-			pixelSize: 16
+		    Text {
+			SystemClock {
+			    id: clock
+			}
+
+			anchors {
+			    right: parent.right
+			    rightMargin: 15
+			    verticalCenter: parent.verticalCenter
+			}
+
+			color: "#FFFFFF"
+
+			font {
+			    bold: true
+			    family: "JetBrainsMono Nerd Font"
+			    pixelSize: 16
+			}
+
+			text: Qt.formatDateTime(clock.date, "ddd dd MMM hh:mm")
 		    }
-
-		    text: Qt.formatDateTime(clock.date, "ddd dd MMM hh:mm")
 		}
 	    }
 	}
