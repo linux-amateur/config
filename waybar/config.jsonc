@@ -1,34 +1,19 @@
 {
-	"modules-center": [
-		"clock"
-	],
+    "margin-left": 10,
+    "margin-right": 10,
+    "margin-top": 10,
 
-	"modules-right": [
-		"pulseaudio/slider",
-		"pulseaudio",
-		"memory",
-		"network"
-	],
+    "modules-right": [
+	"pulseaudio",
+	"clock"
+    ],
 
-/*******************************************************/
+    "clock": {
+	"format": "{:%a %d %b %H:%M}"
+    },
 
-	"clock": {
-		"format": "{:%H:%M %d/%m/%Y}"
-	},
-
-	"memory": {
-		"format": "{used:0.1f}G/{total:0.1f}G",
-		"interval": 3
-	},
-
-	"network": {
-		"format": "Connected {ifname}",
-		"format-disconnected": "No interface up",
-		"interval": 5
-	},
-
-	"pulseaudio": {
-		"on-click": "pavucontrol"
-	}
-
+    "pulseaudio": {
+	"format": " {volume}%",
+	"on-click": "pavucontrol"
+    }
 }

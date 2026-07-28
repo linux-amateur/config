@@ -1,33 +1,13 @@
-@define-color accent #9999ff;
-
 * {
-	border: none;
-	font-size: 16px;
-	font-family: "Adwaita Sans";
-	font-weight: bold;
+    font-family: "JetBrainsMono Nerd Font";
+    font-size: 16px;
 }
 
-#clock, #memory, #network, #pulseaudio {
-	background-color: @accent;
-	border-radius: 20px;
-	color: #000000;
-	margin: 6px;
-	padding: 0 10px;
-}
-
-#pulseaudio {
-	min-width: 45px;
-}
-
-#pulseaudio-slider highlight {
-	background-color: @accent;
-}
-
-#pulseaudio-slider trough {
-	min-height: 8px;
-	min-width: 100px;
+#clock, #pulseaudio {
+    margin-right: 10px;
 }
 
 #waybar {
-	background-color: rgba(17, 17, 17, 0.75);
+    background-color: rgba(34, 36, 54, 0.75);
+    border-radius: 20px;
 }
