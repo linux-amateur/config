@@ -14,7 +14,9 @@ hl.animation({ bezier = bezierAll, enabled = true,  leaf = "global",  speed = sp
 -----------------
 
 hl.on("hyprland.start", function () 
-    hl.exec_cmd("swaybg --image ~/Pictures/Wallpapers/apply")
+    hl.exec_cmd("/usr/lib/hyprpolkitagent/hyprpolkitagent")
+    hl.exec_cmd("noctalia")
+    hl.exec_cmd("udiskie")
 end)
 
 -----------------------------
@@ -30,17 +32,19 @@ hl.env("XCURSOR_THEME", "Bibata-Modern-Ice")
 local mod = "SUPER"
 
 hl.bind(mod .. " + A", hl.dsp.exec_cmd("foot"))
-hl.bind(mod .. " + D", hl.dsp.exec_cmd("fuzzel"))
+hl.bind(mod .. " + D", hl.dsp.exec_cmd("noctalia msg panel-open launcher"))
+hl.bind(mod .. " + E", hl.dsp.exec_cmd("thunar"))
 hl.bind(mod .. " + Q", hl.dsp.window.close())
 hl.bind(mod .. " + V", hl.dsp.window.float({ action = "toggle" }))
 
-hl.bind(mod .. " + SHIFT + F", hl.dsp.window.fullscreen({ action = "toggle" }))
-hl.bind(mod .. " + SHIFT + P", hl.dsp.exec_cmd("hyprpicker --autocopy"))
-hl.bind(mod .. " + SHIFT + Q", hl.dsp.exec_cmd("uwsm stop"))
-hl.bind("PRINT", hl.dsp.exec_cmd("hyprshot --mode region --output-folder ~/Pictures/Screenshots"))
+hl.bind(mod .. " + SHIFT + ESCAPE", hl.dsp.exec_cmd("noctalia msg panel-open session"))
+hl.bind(mod .. " + SHIFT + F",      hl.dsp.window.fullscreen({ action = "toggle" }))
+hl.bind(mod .. " + SHIFT + P",      hl.dsp.exec_cmd("hyprpicker --autocopy"))
+hl.bind(mod .. " + SHIFT + Q",      hl.dsp.exec_cmd("uwsm stop"))
 
-hl.bind("XF86AudioLowerVolume", hl.dsp.exec_cmd("wpctl set-volume @DEFAULT_AUDIO_SINK@ 5%-"))
-hl.bind("XF86AudioRaiseVolume", hl.dsp.exec_cmd("wpctl set-volume @DEFAULT_AUDIO_SINK@ 5%+"))
+hl.bind("PRINT",                hl.dsp.exec_cmd("noctalia msg screenshot-region"))
+hl.bind("XF86AudioLowerVolume", hl.dsp.exec_cmd("noctalia msg volume-down 5"))
+hl.bind("XF86AudioRaiseVolume", hl.dsp.exec_cmd("noctalia msg volume-up 5"))
 
 hl.bind(mod .. " + mouse:272", hl.dsp.window.drag())
 hl.bind(mod .. " + mouse:273", hl.dsp.window.resize())
