@@ -1,10 +1,14 @@
-* {
-    font-family: "JetBrainsMono Nerd Font";
-    font-size: 16px;
+#clock {
+    margin-right: 10px;
 }
 
-#clock, #pulseaudio {
-    margin-right: 10px;
+#clock,
+#cpu,
+#memory,
+#pulseaudio {
+    color: #c8d3f5;
+    font-family: "JetBrainsMono Nerd Font";
+    font-size: 16px;
 }
 
 #waybar {

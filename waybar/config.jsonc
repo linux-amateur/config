@@ -2,18 +2,44 @@
     "margin-left": 10,
     "margin-right": 10,
     "margin-top": 10,
+    "spacing": 10,
 
     "modules-right": [
+	//"backlight",
+	//"custom/separator",
+	"memory",
+	"custom/separator",
+	"cpu",
+	"custom/separator",
 	"pulseaudio",
+	"custom/separator",
 	"clock"
     ],
+
+    "backlight": {
+	"format": "Brght. {percent}%"
+    },
 
     "clock": {
 	"format": "{:%a %d %b %H:%M}"
     },
 
+    "cpu": {
+	"interval": 1,
+	"format": "CPU {usage}%"
+    },
+
+    "custom/separator": {
+	"format":  "|"
+    },
+
+    "memory": {
+	"interval": 1,
+	"format": "RAM {percentage}%"
+    },
+
     "pulseaudio": {
-	"format": " {volume}%",
+	"format": "Vol. {volume}%",
 	"on-click": "pavucontrol"
     }
 }
