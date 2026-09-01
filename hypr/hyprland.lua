@@ -1,29 +1,23 @@
 ------------------
 --- ANIMATIONS ---
 ------------------
-
+--[[
 local bezierAll = "default"
 local speedAll  = 3
 
 hl.curve( "default", { type = "bezier", points = {{ 0.23, 1 }, { 0.32, 1 }}, } )
 
 hl.animation({ bezier = bezierAll, enabled = true,  leaf = "global",  speed = speedAll, })
-
+]]--
 -----------------
 --- AUTOSTART ---
 -----------------
 
 hl.on("hyprland.start", function () 
+    hl.exec_cmd("hyprpaper")
     hl.exec_cmd("/usr/lib/hyprpolkitagent/hyprpolkitagent")
-    hl.exec_cmd("noctalia")
-    hl.exec_cmd("udiskie")
+    hl.exec_cmd("quickshell")
 end)
-
------------------------------
---- ENVIRONMENT VARIABLES ---
------------------------------
-
-hl.env("XCURSOR_THEME", "Bibata-Modern-Ice")
 
 ----------------
 --- KEYBINDS ---
@@ -31,20 +25,25 @@ hl.env("XCURSOR_THEME", "Bibata-Modern-Ice")
 
 local mod = "SUPER"
 
-hl.bind(mod .. " + A", hl.dsp.exec_cmd("foot"))
-hl.bind(mod .. " + D", hl.dsp.exec_cmd("noctalia msg panel-open launcher"))
-hl.bind(mod .. " + E", hl.dsp.exec_cmd("thunar"))
-hl.bind(mod .. " + Q", hl.dsp.window.close())
-hl.bind(mod .. " + V", hl.dsp.window.float({ action = "toggle" }))
+hl.bind(mod .. " + B",      hl.dsp.exec_cmd("firefox"))
+hl.bind(mod .. " + D",      hl.dsp.exec_cmd("discord"))
+hl.bind(mod .. " + F",      hl.dsp.exec_cmd("nemo"))
+hl.bind(mod .. " + Q",      hl.dsp.window.close())
+hl.bind(mod .. " + RETURN", hl.dsp.exec_cmd("alacritty"))
+hl.bind(mod .. " + SPACE",  hl.dsp.exec_cmd("fuzzel"))
+hl.bind(mod .. " + V",      hl.dsp.window.float({ action = "toggle" }))
 
-hl.bind(mod .. " + SHIFT + ESCAPE", hl.dsp.exec_cmd("noctalia msg panel-open session"))
-hl.bind(mod .. " + SHIFT + F",      hl.dsp.window.fullscreen({ action = "toggle" }))
-hl.bind(mod .. " + SHIFT + P",      hl.dsp.exec_cmd("hyprpicker --autocopy"))
-hl.bind(mod .. " + SHIFT + Q",      hl.dsp.exec_cmd("uwsm stop"))
+hl.bind(mod .. " + SHIFT + F", hl.dsp.window.fullscreen({ action = "toggle" }))
+hl.bind(mod .. " + SHIFT + P", hl.dsp.exec_cmd("hyprpicker --autocopy"))
+hl.bind(mod .. " + SHIFT + Q", hl.dsp.exec_cmd("uwsm stop"))
 
-hl.bind("PRINT",                hl.dsp.exec_cmd("noctalia msg screenshot-region"))
-hl.bind("XF86AudioLowerVolume", hl.dsp.exec_cmd("noctalia msg volume-down 5"))
-hl.bind("XF86AudioRaiseVolume", hl.dsp.exec_cmd("noctalia msg volume-up 5"))
+hl.bind("PRINT",                        hl.dsp.exec_cmd("hyprshot --mode region --output-folder ~/Images/Captures"))
+hl.bind("SHIFT + XF86AudioMute",        hl.dsp.exec_cmd("wpctl set-mute @DEFAULT_AUDIO_SOURCE@ toggle"))
+hl.bind("SHIFT + XF86AudioLowerVolume", hl.dsp.exec_cmd("wpctl set-volume @DEFAULT_AUDIO_SOURCE@ 5%-"))
+hl.bind("SHIFT + XF86AudioRaiseVolume", hl.dsp.exec_cmd("wpctl set-volume @DEFAULT_AUDIO_SOURCE@ 5%+"))
+hl.bind("XF86AudioMute",                hl.dsp.exec_cmd("wpctl set-mute @DEFAULT_AUDIO_SINK@ toggle"))
+hl.bind("XF86AudioLowerVolume",         hl.dsp.exec_cmd("wpctl set-volume @DEFAULT_AUDIO_SINK@ 5%-"))
+hl.bind("XF86AudioRaiseVolume",         hl.dsp.exec_cmd("wpctl set-volume @DEFAULT_AUDIO_SINK@ 5%+"))
 
 hl.bind(mod .. " + mouse:272", hl.dsp.window.drag())
 hl.bind(mod .. " + mouse:273", hl.dsp.window.resize())
@@ -70,21 +69,21 @@ hl.monitor({
 ---------------
 
 hl.config({
+    animations = {
+	enabled = false,
+    },
     decoration = {
 	blur = {
-	    passes = 3,
-	    size   = 5,
+	    passes  = 3,
+	    size    = 3,
 	},
-	rounding = 15,
-    },
-    ecosystem = {
-	no_donation_nag = true,
-	no_update_news  = true,
+	shadow = {
+	    enabled = false,
+	},
     },
     general = {
-	border_size = 0,
-	gaps_in     = 5,
-	gaps_out    = 10,
+	gaps_in     = 4,
+	gaps_out    = 8,
     },
     input = {
 	kb_layout    = "fr",
@@ -97,18 +96,8 @@ hl.config({
     },
 })
 
------------------------
---- WORKSPACE RULES ---
------------------------
+-------------
+--- RULES ---
+-------------
 
-hl.workspace_rule({
-    monitor    = "DP-1",
-    persistent = true,
-    workspace  = "r[2-5]",
-})
-
-hl.workspace_rule({
-    monitor    = "HDMI-A-1",
-    persistent = true,
-    workspace  = "1",
-})
+hl.layer_rule({ match = { namespace = "launcher" }, blur = true })
